@@ -1,63 +1,168 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
-	heroImage={AboutHeroImage}
->
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-	</p>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="About | Jeongmoon Choi"
+			description="About Jeongmoon Choi — Ph.D. candidate at the University of Pennsylvania researching antifreeze proteins, ice, and LLM agents for molecular dynamics."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article class="about">
+				<header class="about-header">
+					<h1>About</h1>
+					<p class="subtitle">
+						Ph.D. candidate, Chemical &amp; Biomolecular Engineering &middot;
+						University of Pennsylvania
+					</p>
+				</header>
 
-	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
-	</p>
+				<section>
+					<p>
+						Hi, I'm Jeongmoon Choi. I'm a Ph.D. candidate in the
+						<a href="https://cbe.seas.upenn.edu/">Department of Chemical and
+							Biomolecular Engineering</a> at the University of Pennsylvania,
+						working in the <a href="https://patelgroup.seas.upenn.edu/">Patel
+							Group</a>. I use molecular dynamics simulations to understand how
+						water freezes &mdash; and how nature has learned to control it.
+					</p>
+					<p>
+						Before Penn, I studied chemical engineering at Yonsei University in
+						Seoul, with an exchange year at UC Berkeley. I also finished an
+						M.S.E. in Scientific Computing at Penn alongside the Ph.D.
+					</p>
+				</section>
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+				<section>
+					<h2>What I work on</h2>
+					<ul>
+						<li>
+							<strong>Antifreeze proteins.</strong> How do these proteins
+							recognize ice and stop it from growing? I combine atomistic
+							simulations with interfacial thermodynamics to find their
+							ice-binding sites and explain why they resist being engulfed by
+							growing ice crystals.
+						</li>
+						<li>
+							<strong>Ice nucleation &amp; ripening.</strong> I study
+							heterogeneous ice nucleation on mineral surfaces and built a
+							theoretical extension of classical LSW coarsening theory to
+							explain how protein adsorption arrests Ostwald ripening of ice.
+						</li>
+						<li>
+							<strong>LLM agents for molecular dynamics.</strong> I'm building
+							<em>MDPilot</em>, an autonomous agent that takes natural-language
+							research questions, sets up MD simulations, runs them, and
+							analyzes the results &mdash; trying to lower the activation energy
+							for computational chemistry.
+						</li>
+					</ul>
+				</section>
 
-	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
-	</p>
+				<section>
+					<h2>About this blog</h2>
+					<p>
+						This is a place for working notes &mdash; things I figure out along
+						the way that didn't fit in a paper. Expect short posts on simulation
+						methods, scientific computing, AI agents for science, and the
+						occasional longer reflection.
+					</p>
+				</section>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
-</Layout>
+				<section>
+					<h2>Selected publications</h2>
+					<ul class="pubs">
+						<li>
+							Jang B, Amirshaghaghi A, <strong>Choi J</strong>, et al.
+							<a href="https://pubs.acs.org/doi/10.1021/acsnano.4c16600">Enhanced
+								Accumulation and Penetration of Magnetic Nanoclusters in
+								Tumors Using an 8-Magnet Halbach Array</a>.
+							<em>ACS Nano</em> 19(1), 2025.
+						</li>
+						<li>
+							Thosar AU, Cai Y, Marks SM, Vicars Z, <strong>Choi J</strong>,
+							Pallath A, Patel AJ.
+							<a href="https://www.pnas.org/doi/10.1073/pnas.2320205121">On the
+								Engulfment of Antifreeze Proteins by Ice</a>.
+							<em>PNAS</em> 121(24), 2024.
+						</li>
+						<li>
+							Vicars Z, <strong>Choi J</strong>, Marks SM, Remsing RC, Patel AJ.
+							<a href="https://pubs.acs.org/doi/10.1021/acs.jpcb.4c03864">Interfacial
+								Ice Density Fluctuations Inform Surface Ice-philicity</a>.
+							<em>J. Phys. Chem. B</em> 128(35), 2024.
+						</li>
+						<li>
+							Ho CR, Bettinson LA, <strong>Choi J</strong>, Head-Gordon M,
+							Bell AT.
+							<a href="https://pubs.acs.org/doi/10.1021/acscatal.9b01537">Zeolite-Catalyzed
+								Isobutene Amination: Mechanism and Kinetics</a>.
+							<em>ACS Catalysis</em> 9(8), 2019.
+						</li>
+					</ul>
+					<p>
+						For the up-to-date list, see my
+						<a href="https://scholar.google.com/citations?user=bxydTzgAAAAJ">Google
+							Scholar profile</a>.
+					</p>
+				</section>
+
+				<section>
+					<h2>Elsewhere</h2>
+					<ul class="links">
+						<li>
+							Email: <a href="mailto:cjmchoi@seas.upenn.edu">cjmchoi@seas.upenn.edu</a>
+						</li>
+						<li>
+							<a href="https://scholar.google.com/citations?user=bxydTzgAAAAJ">Google
+								Scholar</a>
+						</li>
+						<li>
+							<a href="https://github.com/jeongmoon2006">GitHub</a>
+						</li>
+						<li>
+							<a href="https://www.linkedin.com/in/jeongmoon-choi-586124172">LinkedIn</a>
+						</li>
+					</ul>
+				</section>
+			</article>
+		</main>
+		<Footer />
+		<style>
+			.about-header {
+				margin-bottom: 2em;
+				padding-bottom: 1em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.about-header h1 {
+				font-size: 2.4em;
+				margin-bottom: 0.2em;
+			}
+			.subtitle {
+				color: rgb(var(--gray));
+				margin: 0;
+			}
+			section {
+				margin-bottom: 2em;
+			}
+			section h2 {
+				font-size: 1.4em;
+				margin-bottom: 0.6em;
+			}
+			ul.pubs,
+			ul.links {
+				padding-left: 1.2em;
+			}
+			ul.pubs li {
+				margin-bottom: 0.8em;
+			}
+		</style>
+	</body>
+</html>

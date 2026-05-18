@@ -1,8 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 5);
 ---
 
 <!doctype html>
@@ -13,37 +19,96 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<section class="intro">
+				<h1>Hi, I'm Jeongmoon.</h1>
+				<p class="lede">
+					I'm a Ph.D. candidate in Chemical &amp; Biomolecular Engineering at the
+					University of Pennsylvania, working in the
+					<a href="https://patelgroup.seas.upenn.edu/">Patel Group</a>. My research
+					uses molecular dynamics simulations to study antifreeze proteins, ice
+					nucleation, and ice ripening. I'm also building LLM-powered agents to
+					automate molecular dynamics workflows.
+				</p>
+				<p>
+					This is where I write down what I'm learning &mdash; rough notes from
+					research, simulation tricks I wish I'd known earlier, and the occasional
+					reflection on doing science with AI. More about me on the
+					<a href="/about">about page</a>.
+				</p>
+			</section>
+
+			{
+				posts.length > 0 && (
+					<section class="recent">
+						<h2>Recent posts</h2>
+						<ul class="post-list">
+							{posts.map((post) => (
+								<li>
+									<a href={`/blog/${post.id}/`}>
+										<span class="post-title">{post.data.title}</span>
+										<FormattedDate date={post.data.pubDate} />
+									</a>
+								</li>
+							))}
+						</ul>
+						<p class="all-link">
+							<a href="/blog">See all posts &rarr;</a>
+						</p>
+					</section>
+				)
+			}
 		</main>
 		<Footer />
+		<style>
+			.intro {
+				padding-bottom: 1em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				margin-bottom: 2em;
+			}
+			.intro h1 {
+				font-size: 2.4em;
+				margin-bottom: 0.4em;
+			}
+			.lede {
+				font-size: 1.1em;
+				color: rgb(var(--gray-dark));
+			}
+			.recent h2 {
+				font-size: 1.6em;
+				margin-bottom: 0.8em;
+			}
+			.post-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.post-list li {
+				margin-bottom: 0.5em;
+			}
+			.post-list a {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 1em;
+				padding: 0.6em 0;
+				text-decoration: none;
+				color: rgb(var(--black));
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.post-list a:hover .post-title {
+				color: var(--accent);
+			}
+			.post-title {
+				font-weight: 600;
+			}
+			.post-list :global(time) {
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+				white-space: nowrap;
+			}
+			.all-link {
+				margin-top: 1.2em;
+			}
+		</style>
 	</body>
 </html>
